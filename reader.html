@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>书页阅读 · 玄命一梦</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="books.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">玄</span>玄命一梦</a><a href="materials.html">返回书架</a></header>
+<main class="reader"><div class="reader-head"><h1 id="bookTitle"></h1><span id="pageStatus" aria-live="polite"></span></div>
+<div class="reader-controls"><button id="prev">上一页</button><label>页码 <input id="pageInput" type="number" min="1"></label><button id="jump">跳转</button><button id="next">下一页</button></div>
+<div class="page-stage"><img id="pageImage" alt="书页"></div>
+<div class="reader-controls"><button id="prevBottom">上一页</button><button id="nextBottom">下一页</button></div>
+</main><script>
+const books = {quiz:{title:'六爻习题卷',count:222},book:{title:'六爻全书下',count:331}};
+const key = new URLSearchParams(location.search).get('book') === 'book' ? 'book' : 'quiz';
+const book = books[key];
+const id = name => document.getElementById(name);
+let page = 1;
+id('bookTitle').textContent = book.title;
+id('pageInput').max = book.count;
+function display(n) {
+  page = Math.max(1, Math.min(book.count, Math.trunc(Number(n) || 1)));
+  id('pageImage').src = 'pages/' + key + '/page-' + String(page).padStart(3,'0') + '.jpg';
+  id('pageImage').alt = book.title + ' 第' + page + '页';
+  id('pageStatus').textContent = '第 ' + page + ' / ' + book.count + ' 页';
+  id('pageInput').value = page;
+  ['prev','prevBottom'].forEach(k => id(k).disabled = page === 1);
+  ['next','nextBottom'].forEach(k => id(k).disabled = page === book.count);
+}
+['prev','prevBottom'].forEach(k => id(k).onclick = () => display(page-1));
+['next','nextBottom'].forEach(k => id(k).onclick = () => display(page+1));
+id('jump').onclick = () => display(id('pageInput').value);
+id('pageInput').onkeydown = e => { if(e.key === 'Enter') display(e.target.value); };
+document.addEventListener('keydown', e => {
+  if(e.target === id('pageInput')) return;
+  if(e.key === 'ArrowLeft') display(page-1);
+  if(e.key === 'ArrowRight') display(page+1);
+});
+const stage = document.querySelector('.page-stage');
+let touchStart = null;
+stage.style.touchAction = 'pan-y pinch-zoom';
+stage.addEventListener('touchstart', e => {
+  touchStart = e.touches.length === 1 ? {x:e.touches[0].clientX, y:e.touches[0].clientY} : null;
+}, {passive:true});
+stage.addEventListener('touchend', e => {
+  if (!touchStart || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - touchStart.x;
+  const dy = e.changedTouches[0].clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  display(page + (dx < 0 ? 1 : -1));
+}, {passive:true});
+stage.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
+display(1);
+</script></body></html>
