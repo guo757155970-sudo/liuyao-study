@@ -1,0 +1,4 @@
+.case-figure{margin:18px 0 24px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.case-figure figcaption{padding:8px 14px;font-size:12px;color:var(--muted);background:#f1eee7}
+.case-crop{position:relative;overflow:hidden;width:100%}
+.case-crop img{position:absolute;left:0;width:100%;max-width:none;height:auto;display:block}
