@@ -33,6 +33,10 @@ function renderQuestion() {
   document.querySelector('#quizTip').textContent = isWritten ? '请先写下你的判断，再查看标准答案和解析。' : '请选择你认为正确的答案。';
   caseContext.innerHTML = q.context || '';
   caseContext.classList.toggle('show', Boolean(q.context));
+  if (q.caseRef) {
+    caseContext.classList.add('show');
+    caseContext.append(caseFigure(q.caseRef[0], q.caseRef[1]));
+  }
   answerBox.className = 'answer-box';
   answerBox.innerHTML = '';
   submitButton.innerHTML = '提交答案 <span>→</span>';
@@ -77,10 +81,10 @@ document.querySelector('#closeQuiz').addEventListener('click', closeQuiz);
 document.querySelector('#skipQuiz').addEventListener('click', closeQuiz);
 modal.addEventListener('click', (event) => { if (event.target === modal) closeQuiz(); });
 document.querySelectorAll('[data-open="daily"]').forEach((el) => el.addEventListener('click', () => {
-  const cases = [...lesson4.questions, ...lesson5.questions, ...lesson6.questions];
+  const cases = [lesson4,lesson5,lesson6].flatMap((chapter,section) => chapter.questions.map((item,index) => ({...item,caseRef:[section,index]})));
   const day = Math.floor(Date.now() / 86400000);
   const item = cases[day % cases.length];
-  openQuiz(0, [{type:'实战断卦', title:item.question, options:[], answer:[], explain:item.answer}]);
+  openQuiz(0, [{type:'实战断卦', title:item.question, options:[], answer:[], explain:item.answer, caseRef:item.caseRef}]);
 }));
 document.querySelectorAll('[data-module]').forEach((el, i) => el.addEventListener('click', () => { location.href = 'lesson.html?chapter=' + i; }));
 document.querySelectorAll('[data-scroll]').forEach((el) => el.addEventListener('click', () => document.querySelector(el.dataset.scroll).scrollIntoView()));
