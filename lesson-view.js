@@ -24,6 +24,8 @@ function renderLesson() {
   const q = entries[index];
   el('number').value = index;
   el('prompt').textContent = (index+1) + '. ' + q.question;
+  el('caseImage').replaceChildren();
+  if (chapterIndex >= 4) el('caseImage').append(caseFigure(chapterIndex-4, q.id-1));
   el('reference').className = 'answer-box'; el('reference').textContent = '';
   const response = el('response'); response.replaceChildren();
   el('reveal').disabled = true;
