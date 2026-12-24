@@ -187,3 +187,9 @@ button.yao-cell{cursor:pointer}
   .dual-board .yao{width:54px}
   .board-title{font-size:13.5px}
 }
+/* 手机触摸不保留 hover 黑底，只有按下瞬间变色 */
+@media (hover:none){
+  .module-card:hover{background:#ffffff70;color:var(--ink);border-color:var(--line);transform:none;box-shadow:none}
+  .module-card:hover .module-no,.module-card:hover p{color:#817e78}
+  .module-card:active{background:#292929;color:#fff}
+}
