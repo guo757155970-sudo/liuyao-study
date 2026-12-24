@@ -74,6 +74,11 @@ byId('finish').onclick = () => {
   if (responses.some(x => !x.length) && !confirm('还有未答题，确定交卷？')) return;
   const items = paper.map((q,i) => ({...q, selected:responses[i], ok:correct(q,responses[i])}));
   const record = {student, date:new Date().toLocaleString(), score:items.filter(x => x.ok).length, items};
+  if (window.LiuyaoStore) items.filter(x => !x.ok && x.selected.length).forEach(x =>
+    LiuyaoStore.addMistake({source:'每日100题', chapter:x.chapter, title:x.title,
+      options:x.options, answerIdx:x.answer,
+      answerText:x.answer.map(i => letters[i] + '. ' + x.options[i]).join('、'),
+      selected:x.selected}));
   const records = readRecords(); records.unshift(record);
   try { localStorage.setItem('liuyaoRecords',JSON.stringify(records)); } catch { alert('本机存储不可用，本次结果仅在当前页面显示。'); }
   const result = byId('result'); result.replaceChildren();

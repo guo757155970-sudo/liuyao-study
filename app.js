@@ -61,11 +61,21 @@ function submit() {
   if (q.type === '手动回答' || q.type === '实战断卦') { showAnswer(); return; }
   if (!selected.length) { document.querySelector('#quizTip').textContent = '请先选择答案，再提交。'; return; }
   const correct = selected.length === q.answer.length && selected.every((x) => q.answer.includes(x));
+  if (!correct && window.LiuyaoStore) LiuyaoStore.addMistake({
+    source:'首页练习', chapter:'基础练习', title:q.title, options:q.options,
+    answerIdx:q.answer, answerText:q.answer.map(i => q.options[i]).join('、'),
+    explain:q.explain, selected:[...selected] });
   optionsEl.querySelectorAll('.option').forEach((el, i) => { if (q.answer.includes(i)) el.classList.add('correct'); else if (selected.includes(i)) el.classList.add('wrong'); });
   showAnswer(correct);
 }
 
 function showAnswer(correct = null) {
+  if (window.LiuyaoStore) {
+    const q0 = activeQuestion[current];
+    const written = optionsEl.querySelector('textarea');
+    const today = new Date().toISOString().slice(0, 10);
+    LiuyaoStore.recordDaily(today, q0.title, written ? written.value : '');
+  }
   const q = activeQuestion[current];
   const isWritten = q.type === '手动回答' || q.type === '实战断卦';
   const title = isWritten ? '标准答案与解析' : (correct ? '回答正确' : '再想一想');
@@ -89,3 +99,30 @@ document.querySelectorAll('[data-open="daily"]').forEach((el) => el.addEventList
 document.querySelectorAll('[data-module]').forEach((el, i) => el.addEventListener('click', () => { location.href = 'lesson.html?chapter=' + i; }));
 document.querySelectorAll('[data-scroll]').forEach((el) => el.addEventListener('click', () => document.querySelector(el.dataset.scroll).scrollIntoView()));
 document.querySelector('#themeBtn').addEventListener('click', () => document.body.classList.toggle('quiet-mode'));
+
+(function enhanceHome() {
+  if (!window.LiuyaoStore) return;
+  const badge = document.querySelector('#mistakeBadge');
+  if (badge) {
+    const n = LiuyaoStore.activeMistakeCount();
+    badge.textContent = n; badge.style.display = n ? '' : 'none';
+  }
+  const progress = LiuyaoStore.getProgress();
+  document.querySelectorAll('[data-module]').forEach((card, i) => {
+    const pct = LiuyaoStore.chapterPercent(progress, i);
+    if (pct > 0) {
+      const note = document.createElement('span');
+      note.className = 'module-progress';
+      note.textContent = '已完成 ' + pct + '%';
+      card.append(note);
+    }
+  });
+  const cont = document.querySelector('#continueBtn');
+  if (cont && progress.last) {
+    cont.onclick = () => { location.href = 'lesson.html?chapter=' + progress.last.chapter + '&q=' + progress.last.question; };
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  if (LiuyaoStore.getDaily()[today]) {
+    document.querySelectorAll('[data-open="daily"]').forEach(b => { b.textContent = '今日已练 ✓ 再看一题 ↗'; });
+  }
+})();

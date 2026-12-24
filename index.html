@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>玄命一梦 · 六爻基础学习</title>
+  <meta name="description" content="六爻基础学习：易理、卦理、用神、旺衰、象法、应期，配每日练习、错题本与卦例复盘。" />
+  <link rel="icon" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="case-images.css" />
+  <link rel="stylesheet" href="enhance.css" />
 </head>
 <body>
   <div class="ink-wash wash-one"></div>
@@ -15,7 +18,9 @@
     <nav>
       <a class="active" href="#learn">开始学习</a>
       <a href="#modules">知识模块</a>
-      <a href="#mistakes">错题本 <span class="badge">3</span></a>
+      <a href="mistakes.html">错题本 <span class="badge" id="mistakeBadge">0</span></a>
+      <a href="cases.html">卦例复盘</a>
+      <a href="search.html">搜题</a>
     </nav>
     <button class="ghost-btn" id="themeBtn" title="切换阅读氛围">☼ 阅读氛围</button>
   </header>
@@ -27,7 +32,7 @@
         <h1>在一问一答之间，<br /><em>看见变化。</em></h1>
         <p class="hero-text">从阴阳五行、天干地支开始，循序掌握六亲、用神、旺衰与应期。先理解，再判断。</p>
         <div class="hero-actions">
-          <button class="primary-btn" data-scroll="#modules">继续学习 <span>→</span></button>
+          <button class="primary-btn" id="continueBtn" data-scroll="#modules">继续学习 <span>→</span></button>
           <button class="text-btn" data-open="daily">今日一题 <span>↗</span></button>
         </div>
       </div>
@@ -79,6 +84,7 @@
   <script src="lesson-4.js"></script>
   <script src="lesson-5.js"></script>
   <script src="lesson-6.js"></script>
+  <script src="store.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

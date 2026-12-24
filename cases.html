@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卦例复盘 · 玄命一梦</title><meta name="description" content="记录每卦的占问、用神、判断与反馈，统计判断准确率。">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="practice.css"><link rel="stylesheet" href="enhance.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">玄</span>玄命一梦</a>
+<nav><a href="index.html">首页</a><a href="mistakes.html">错题本</a><a href="search.html">搜题</a></nav></header>
+<main class="practice-layout"><p class="eyebrow">CASE REVIEW</p><h1>卦例复盘</h1>
+<p>起卦时先记判断，结果出来再填反馈。准确率只算已反馈的卦例。</p>
+<div class="stat-row" id="stats"></div>
+<section class="sheet"><h2>记一卦</h2>
+<form id="caseForm"><div class="form-grid">
+<label class="wide">占问 *<input type="text" name="question" required placeholder="如：女问与前任三个月内能否复合"></label>
+<label>起卦时间<input type="text" name="time" placeholder="如：乙巳年 戊寅月 甲午日"></label>
+<label>用神<input type="text" name="yongshen" placeholder="如：妻财"></label>
+<label>本卦<input type="text" name="bengua" placeholder="如：水山蹇"></label>
+<label>变卦<input type="text" name="biangua" placeholder="如：水火既济"></label>
+<label class="wide">我的判断 *<textarea name="judgment" rows="3" required placeholder="用神旺衰、世应生克、动变……结论是什么"></textarea></label>
+</div><button class="primary-btn" type="submit">保存卦例</button></form></section>
+<section id="list"></section>
+</main>
+<script src="store.js"></script><script src="cases.js"></script></body></html>
