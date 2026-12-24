@@ -42,18 +42,18 @@ section[id],main[id]{scroll-margin-top:92px}
 .board-head{display:flex;align-items:baseline;gap:14px;flex-wrap:nowrap;margin:10px 0 8px;height:30px;overflow:hidden}
 .board-head strong{font-size:21px}
 .board-sub{font-size:13px;color:var(--muted,#777);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.board{border:1px solid var(--line,#d8d2c4);background:#fffdf8;padding:6px 14px}
+.board{border:1px solid var(--line,#d8d2c4);background:#fffdf8;padding:6px 14px;overflow:hidden;box-sizing:border-box}
 .board-row{display:grid;align-items:center;column-gap:10px;height:60px;padding:0 2px;
   border-bottom:1px dashed #e7e1d2;font-size:16px;
-  grid-template-columns:58px 124px 132px 46px 124px 124px 54px;justify-content:space-between}
+  grid-template-columns:72px 118px 132px 46px 118px 118px 54px;justify-content:start}
 /* 伏神列常驻占位：阴阳变化致伏神出现/消失时列数不变，整盘零抖动 */
 .board-row:last-child{border-bottom:0}
 .board-row.board-cols{height:32px;font-size:12px;color:var(--muted,#777)}
 .board-row.is-yongshen{background:#fdf3d8}
-.cell{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.35}
-.cell .sub{font-size:12px;min-height:16px;white-space:nowrap}
+.cell{display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden;line-height:1.35}
+.cell .sub{font-size:12px;min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .god{color:var(--muted,#777);font-size:15px;white-space:nowrap}
-.marks{color:#9d2f2f}
+.marks{color:#9d2f2f;white-space:normal!important;word-break:keep-all;line-height:1.25;min-height:30px;max-height:30px;overflow:hidden;font-size:11.5px}
 .najia,.changed,.fushen{white-space:nowrap}
 .changed{color:#8a6d3b}
 .fushen{color:#9d2f2f;font-size:15px}
@@ -83,7 +83,7 @@ button.yao-cell{cursor:pointer}
 .moving-btn.on{background:#9d2f2f;color:#fff;border-color:#9d2f2f}
 
 @media (max-width:768px){
-  .board-row{grid-template-columns:54px 116px 110px 44px 116px 116px 52px;font-size:15px;column-gap:8px}
+  .board-row{grid-template-columns:66px 110px 104px 44px 110px 110px 52px;font-size:15px;column-gap:8px}
   .yao{width:88px}
   .moving-btn{width:52px}
 }
@@ -93,7 +93,7 @@ button.yao-cell{cursor:pointer}
   .board{padding:4px 10px}
   /* 小屏：伏神列隐藏，改纳甲下方小字；列宽按 540px 内宽 ~460px 分配 */
   .board-row,.board.no-fushen .board-row{
-    grid-template-columns:46px 94px 96px 40px 94px 48px;justify-content:space-between;
+    grid-template-columns:58px 90px 92px 40px 90px 48px;justify-content:start;
     font-size:14px;column-gap:7px;height:56px}
   .fushen-col{display:none}
   .fushen-inline{display:block}
@@ -106,7 +106,7 @@ button.yao-cell{cursor:pointer}
 @media (max-width:430px){
   /* 390px 内宽约310px：30+64+32+64+40+gaps25=255，爻线列约55px */
   .board-row,.board.no-fushen .board-row{
-    grid-template-columns:30px 64px 58px 32px 64px 40px;justify-content:space-between;
+    grid-template-columns:40px 62px 54px 32px 62px 40px;justify-content:start;
     font-size:12.5px;column-gap:4px;height:54px}
   .god{font-size:12.5px}
   .cell .sub{font-size:11px}
@@ -121,15 +121,15 @@ button.yao-cell{cursor:pointer}
 }
 
 /* 列表里的静态卦盘没有动按钮列 */
-.board.static .board-row{grid-template-columns:58px 124px 132px 46px 124px 124px;justify-content:space-between}
+.board.static .board-row{grid-template-columns:72px 118px 132px 46px 118px 118px;justify-content:start}
 @media (max-width:768px){
-  .board.static .board-row{grid-template-columns:54px 116px 110px 44px 116px 116px}
+  .board.static .board-row{grid-template-columns:66px 110px 104px 44px 110px 110px}
 }
 @media (max-width:640px){
-  .board.static .board-row{grid-template-columns:46px 94px 96px 40px 94px;justify-content:space-between}
+  .board.static .board-row{grid-template-columns:58px 90px 92px 40px 90px;justify-content:start}
 }
 @media (max-width:430px){
-  .board.static .board-row{grid-template-columns:30px 64px 58px 32px 64px;justify-content:space-between}
+  .board.static .board-row{grid-template-columns:40px 62px 54px 32px 62px;justify-content:start}
 }
 
 /* ===== 返回胶囊 + 手机底部导航 ===== */
