@@ -154,3 +154,36 @@ button.yao-cell{cursor:pointer}
   .bottom-nav a.active .bn-icon{color:#1c1c1c}
   .topbar .back-home{margin-left:auto}
 }
+
+/* ===== 双盘：本卦|变卦并排，静卦占位同宽，整盘恒定 ===== */
+.dual-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.dual-board .board{min-width:0}
+.board-title{font-weight:700;font-size:15px;padding:6px 2px 8px;border-bottom:1px solid var(--line,#d8d2c4);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:36px;box-sizing:border-box}
+.ben-row{grid-template-columns:64px 112px 104px 42px 50px;justify-content:start}
+.bian-row{grid-template-columns:112px 104px 42px;justify-content:start}
+.board.static .ben-row{grid-template-columns:64px 112px 104px 42px}
+.dual-board .yao{width:84px}
+.board-row.is-moving{background:#f7e3e0}
+.yao.placeholder{opacity:.18}
+.fushen-inline{display:block}
+@media (max-width:900px){
+  .ben-row{grid-template-columns:56px 100px 88px 38px 46px;column-gap:6px;font-size:14px}
+  .bian-row{grid-template-columns:100px 88px 38px;column-gap:6px;font-size:14px}
+  .board.static .ben-row{grid-template-columns:56px 100px 88px 38px}
+  .dual-board .yao{width:72px}
+}
+@media (max-width:640px){
+  .dual-board{grid-template-columns:1fr;gap:10px}
+  .ben-row{grid-template-columns:58px 104px 96px 40px 48px;column-gap:7px;height:56px;font-size:14px}
+  .bian-row{grid-template-columns:104px 96px 40px;column-gap:7px;height:56px;font-size:14px}
+  .board.static .ben-row{grid-template-columns:58px 104px 96px 40px}
+  .dual-board .yao{width:80px}
+}
+@media (max-width:430px){
+  .ben-row{grid-template-columns:42px 78px 66px 32px 40px;column-gap:4px;height:54px;font-size:12.5px}
+  .bian-row{grid-template-columns:78px 66px 32px;column-gap:4px;height:54px;font-size:12.5px}
+  .board.static .ben-row{grid-template-columns:42px 78px 66px 32px}
+  .dual-board .yao{width:54px}
+  .board-title{font-size:13.5px}
+}

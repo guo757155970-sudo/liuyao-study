@@ -126,9 +126,9 @@
     var movingIdx = [];
     src.forEach(function (l, i) { if (l.moving) movingIdx.push(i); });
 
-    var changed = null, changedNajia = null;
+    var changed = null, changedNajia = null, cl = null;
     if (movingIdx.length) {
-      var cl = yangs.slice();
+      cl = yangs.slice();
       movingIdx.forEach(function (i) { cl[i] = cl[i] ? 0 : 1; });
       changed = HEXAGRAMS[cl.join('')];
       changedNajia = najia(changed, hex.palaceElement); // 变爻六亲仍按本宫
@@ -186,6 +186,16 @@
       kind: hex.kind, lower: hex.lower.name, upper: hex.upper.name,
       shi: hex.shi, ying: hex.ying,
       changedName: changed ? changed.name : null,
+      changed: changed ? {
+        name: changed.name, palace: changed.palace, palaceElement: changed.palaceElement,
+        kind: changed.kind, shi: changed.shi, ying: changed.ying,
+        lines: changedNajia.map(function (n, i) {
+          return { pos: i + 1, posName: LINE_NAMES[i], yang: !!cl[i],
+            moving: movingIdx.indexOf(i) !== -1,
+            stem: n.stem, branch: n.branch, element: n.element, liuqin: n.liuqin,
+            shi: changed.shi === i + 1, ying: changed.ying === i + 1 };
+        })
+      } : null,
       movingCount: movingIdx.length,
       missingLiuqin: missing,
       lines: lines
