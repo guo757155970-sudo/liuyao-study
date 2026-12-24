@@ -29,63 +29,133 @@ function currentInput() {
 
 function yaoLine(yang, moving) {
   const wrap = el('span', '', 'yao' + (yang ? ' yang' : ' yin') + (moving ? ' moving' : ''));
-  wrap.append(el('i'), el('i'));
-  if (moving) wrap.append(el('b', yang ? '○' : '✕', 'yao-mark'));
+  const gap = el('span', '', 'gap');
+  const mark = el('b', yang ? '○' : '✕', 'yao-mark');
+  wrap.append(el('i'), gap, el('i'), mark);
+  wrap._mark = mark;
   return wrap;
 }
+const najiaText = x => x ? `${x.liuqin}${x.stem}${x.branch}${x.element}` : '';
 
-/* 渲染卦盘。editable 时爻线可点切换阴阳、动按钮可点 */
+/* 建一行卦盘 DOM 并返回引用，之后只更新文本/类名，爻线动画才不会被重绘打断 */
+function buildRow(editable) {
+  const row = el('div', '', 'board-row');
+  const godCell = el('span', '', 'cell');
+  const god = el('span', '', 'god'), marks = el('span', '', 'sub marks');
+  godCell.append(god, marks);
+  const najiaCell = el('span', '', 'cell');
+  const najia = el('span', '', 'najia'), fushenInline = el('span', '', 'sub fushen-inline');
+  najiaCell.append(najia, fushenInline);
+  const yaoCell = el(editable ? 'button' : 'span', '', 'yao-cell');
+  if (editable) yaoCell.type = 'button';
+  const yao = yaoLine(true, false);
+  yaoCell.append(yao);
+  const syCell = el('span', '', 'cell shi-ying');
+  const sy = el('span', '', 'sy'), pos = el('span', '', 'pos');
+  syCell.append(sy, pos);
+  const changedCell = el('span', '', 'cell');
+  const changed = el('span', '', 'changed');
+  changedCell.append(changed);
+  const fushenCell = el('span', '', 'cell fushen-col');
+  const fushen = el('span', '', 'fushen');
+  fushenCell.append(fushen);
+  row.append(godCell, najiaCell, yaoCell, syCell, changedCell, fushenCell);
+  const refs = { row, god, marks, najia, fushenInline, yaoCell, yao, sy, pos, changed, fushen, btn: null };
+  if (editable) {
+    const btn = el('button', '动', 'moving-btn');   // 文案固定，激活只变色
+    btn.type = 'button';
+    refs.btn = btn;
+    row.append(btn);
+  }
+  return refs;
+}
+
+function fillRow(refs, l, yongshen) {
+  refs.row.className = 'board-row' + (yongshen && l.liuqin === yongshen ? ' is-yongshen' : '');
+  refs.god.textContent = l.god;
+  refs.marks.textContent = l.marks.join(' ');
+  refs.najia.textContent = najiaText(l);
+  refs.fushenInline.textContent = l.fushen ? '伏' + najiaText(l.fushen) : '';
+  refs.yao.className = 'yao' + (l.yang ? ' yang' : ' yin') + (l.moving ? ' moving' : '');
+  refs.yao._mark.textContent = l.yang ? '○' : '✕';
+  if (refs.yaoCell.tagName === 'BUTTON') {
+    refs.yaoCell.title = `${l.posName}：点按切换阴阳`;
+    refs.yaoCell.setAttribute('aria-label', `${l.posName} ${l.yang ? '阳爻' : '阴爻'}，点按切换`);
+  }
+  refs.sy.textContent = l.shi ? '世' : l.ying ? '应' : '';
+  refs.sy.className = 'sy' + (l.shi ? ' shi' : '');
+  refs.pos.textContent = l.posName;
+  refs.changed.textContent = l.changed ? najiaText(l.changed) : '—';
+  refs.fushen.textContent = l.fushen ? najiaText(l.fushen) : '';
+  if (refs.btn) {
+    refs.btn.className = 'moving-btn' + (l.moving ? ' on' : '');
+    refs.btn.setAttribute('aria-pressed', String(l.moving));
+    refs.btn.setAttribute('aria-label', `${l.posName}${l.moving ? '取消动爻' : '标记动爻'}`);
+  }
+}
+
+function boardHead(r, input) {
+  const head = el('div', '', 'board-head');
+  const strong = el('strong'), sub = el('span', '', 'board-sub');
+  head.append(strong, sub);
+  fillHead(strong, sub, r, input);
+  return { head, strong, sub };
+}
+function fillHead(strong, sub, r, input) {
+  strong.textContent = r.name + (r.changedName ? ' → ' + r.changedName : '（静卦）');
+  sub.textContent = `${r.palace}宫${r.palaceElement} · ${r.kind} · 世${P.LINE_NAMES[r.shi - 1]} 应${P.LINE_NAMES[r.ying - 1]}` +
+    (input.monthBranch ? ` · 月建${input.monthBranch}` : '') +
+    (input.dayStem ? ` · 日辰${input.dayStem}${input.dayBranch || ''}` : '');
+}
+function headerRow(editable) {
+  const row = el('div', '', 'board-row board-cols');
+  ['六神', '六亲纳甲', '爻', '世应', '变爻', '伏神'].forEach((c, i) =>
+    row.append(el('span', c, i === 5 ? 'fushen-col' : '')));
+  if (editable) row.append(el('span', '动爻'));
+  return row;
+}
+const hasFushen = r => r.lines.some(l => l.fushen);
+
+/* 列表里的静态卦盘 */
 function renderBoard(container, input, editable, yongshen) {
   const r = P.paipan(input);
   container.replaceChildren();
-  const head = el('div', '', 'board-head');
-  head.append(
-    el('strong', r.name + (r.changedName ? ' → ' + r.changedName : '（静卦）')),
-    el('span', `${r.palace}宫${r.palaceElement} · ${r.kind} · 世${P.LINE_NAMES[r.shi - 1]} 应${P.LINE_NAMES[r.ying - 1]}` +
-      (input.monthBranch ? ` · 月建${input.monthBranch}` : '') +
-      (input.dayStem ? ` · 日辰${input.dayStem}${input.dayBranch || ''}` : ''), 'board-sub'));
-  container.append(head);
-
-  const table = el('div', '', 'board');
-  const cols = ['六神', '六亲 · 纳甲', '爻', '世应', '变爻', '伏神'];
-  const headerRow = el('div', '', 'board-row board-cols');
-  cols.forEach(c => headerRow.append(el('span', c)));
-  if (editable) headerRow.append(el('span', '动爻'));
-  table.append(headerRow);
-
-  [...r.lines].reverse().forEach(l => {           // 上爻在上
-    const row = el('div', '', 'board-row' + (yongshen && l.liuqin === yongshen ? ' is-yongshen' : ''));
-    row.append(el('span', l.god, 'god'));
-    row.append(el('span', `${l.liuqin} ${l.stem}${l.branch}${l.element}`, 'najia'));
-    const yaoCell = el(editable ? 'button' : 'span', '', 'yao-cell');
-    if (editable) {
-      yaoCell.type = 'button';
-      yaoCell.title = `${l.posName}：点按切换阴阳`;
-      yaoCell.setAttribute('aria-label', `${l.posName} ${l.yang ? '阳爻' : '阴爻'}，点按切换`);
-      yaoCell.onclick = () => { lines[l.pos - 1].yang = !lines[l.pos - 1].yang; renderEditor(); };
-    }
-    yaoCell.append(yaoLine(l.yang, l.moving), el('small', l.posName, 'pos-name'));
-    row.append(yaoCell);
-    row.append(el('span', l.shi ? '世' : l.ying ? '应' : '', 'shi-ying' + (l.shi ? ' shi' : '')));
-    row.append(el('span', l.changed
-      ? `${l.changed.liuqin} ${l.changed.stem}${l.changed.branch}${l.changed.element}` : '—', 'changed'));
-    row.append(el('span', l.fushen
-      ? `${l.fushen.liuqin} ${l.fushen.stem}${l.fushen.branch}${l.fushen.element}` : '', 'fushen'));
-    if (editable) {
-      const btn = el('button', l.moving ? '动 ●' : '动', 'moving-btn' + (l.moving ? ' on' : ''));
-      btn.type = 'button';
-      btn.setAttribute('aria-label', `${l.posName}${l.moving ? '取消动爻' : '标记动爻'}`);
-      btn.onclick = () => { lines[l.pos - 1].moving = !lines[l.pos - 1].moving; renderEditor(); };
-      row.append(btn);
-    }
-    if (l.marks.length) row.append(el('span', l.marks.join(' '), 'marks'));
-    table.append(row);
+  container.append(boardHead(r, input).head);
+  const table = el('div', '', 'board' + (editable ? '' : ' static') + (hasFushen(r) ? '' : ' no-fushen'));
+  table.append(headerRow(editable));
+  [...r.lines].reverse().forEach(l => {
+    const refs = buildRow(editable);
+    fillRow(refs, l, yongshen);
+    table.append(refs.row);
   });
   container.append(table);
   if (r.missingLiuqin.length) {
-    container.append(el('p', `六亲缺${r.missingLiuqin.join('、')}，伏神见右列（伏于飞爻之下）。`, 'hint'));
+    container.append(el('p', `六亲缺${r.missingLiuqin.join('、')}，伏神见卦盘（伏于飞爻之下）。`, 'hint'));
   }
   return r;
+}
+
+/* 编辑器：DOM 只建一次，切换阴阳/动爻原地更新，保留过渡动画 */
+let editorRefs = null;
+function buildEditor() {
+  const box = $('editor');
+  box.replaceChildren();
+  const head = el('div', '', 'board-head');
+  const strong = el('strong'), sub = el('span', '', 'board-sub');
+  head.append(strong, sub);
+  const table = el('div', '', 'board');
+  table.append(headerRow(true));
+  const rows = {};
+  for (let pos = 6; pos >= 1; pos--) {           // 上爻在上
+    const refs = buildRow(true);
+    refs.yaoCell.onclick = () => { lines[pos - 1].yang = !lines[pos - 1].yang; renderEditor(); };
+    refs.btn.onclick = () => { lines[pos - 1].moving = !lines[pos - 1].moving; renderEditor(); };
+    rows[pos] = refs;
+    table.append(refs.row);
+  }
+  const hint = el('p', '', 'hint');
+  box.append(head, table, hint);
+  editorRefs = { strong, sub, table, rows, hint };
 }
 
 function renderEditor() {
@@ -93,7 +163,13 @@ function renderEditor() {
   const ok = P.validGanzhi(input.dayStem, input.dayBranch);
   $('ganzhiHint').textContent = ok ? '' :
     `提醒：${input.dayStem}${input.dayBranch} 不是合法干支组合（干支阴阳须同性），请核对日辰。`;
-  renderBoard($('editor'), input, true, $('yongshen').value);
+  if (!editorRefs) buildEditor();
+  const r = P.paipan(input);
+  fillHead(editorRefs.strong, editorRefs.sub, r, input);
+  editorRefs.table.className = 'board' + (hasFushen(r) ? '' : ' no-fushen');
+  r.lines.forEach(l => fillRow(editorRefs.rows[l.pos], l, $('yongshen').value));
+  editorRefs.hint.textContent = r.missingLiuqin.length
+    ? `六亲缺${r.missingLiuqin.join('、')}，伏神见卦盘（伏于飞爻之下）。` : '';
 }
 ['monthBranch', 'dayStem', 'dayBranch', 'yongshen'].forEach(id =>
   $(id).addEventListener('change', renderEditor));
