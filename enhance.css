@@ -39,15 +39,14 @@ section[id],main[id]{scroll-margin-top:92px}
 .board-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
 .board-tools .spacer{flex:1}
 .board-box{margin:12px 0}
-.board-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 8px;min-height:30px}
+.board-head{display:flex;align-items:baseline;gap:14px;flex-wrap:nowrap;margin:10px 0 8px;height:30px;overflow:hidden}
 .board-head strong{font-size:21px}
-.board-sub{font-size:13px;color:var(--muted,#777)}
+.board-sub{font-size:13px;color:var(--muted,#777);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .board{border:1px solid var(--line,#d8d2c4);background:#fffdf8;padding:6px 14px}
 .board-row{display:grid;align-items:center;column-gap:10px;height:60px;padding:0 2px;
   border-bottom:1px dashed #e7e1d2;font-size:16px;
-  grid-template-columns:58px 124px minmax(104px,1fr) 46px 124px 124px 54px}
-.board.no-fushen .board-row{grid-template-columns:58px 124px minmax(104px,1fr) 46px 124px 54px}
-.board.no-fushen .fushen-col{display:none}
+  grid-template-columns:58px 124px 132px 46px 124px 124px 54px;justify-content:space-between}
+/* 伏神列常驻占位：阴阳变化致伏神出现/消失时列数不变，整盘零抖动 */
 .board-row:last-child{border-bottom:0}
 .board-row.board-cols{height:32px;font-size:12px;color:var(--muted,#777)}
 .board-row.is-yongshen{background:#fdf3d8}
@@ -67,11 +66,14 @@ section[id],main[id]{scroll-margin-top:92px}
 .yao-cell{display:flex;align-items:center;justify-content:center;background:none;border:0;font:inherit;
   padding:0;min-height:48px;width:100%}
 button.yao-cell{cursor:pointer}
-.yao{position:relative;display:flex;align-items:center;width:108px;height:14px;flex:none}
-.yao i{display:block;height:10px;background:var(--ink,#252525);flex:1 1 0}
-.yao .gap{flex:0 0 0;height:10px;background:transparent;transition:flex-basis .3s ease}
-.yao.yin .gap{flex-basis:18px}
-.yao-mark{position:absolute;right:-24px;top:50%;transform:translateY(-50%) scale(.4);font-style:normal;
+.yao{position:relative;display:block;width:108px;height:14px;flex:none}
+.yao i{position:absolute;top:2px;height:10px;width:50%;background:var(--ink,#252525);
+  transition:width .3s ease}
+.yao i:first-child{left:0}
+.yao i:last-of-type{right:0}
+.yao .gap{display:none}
+.yao.yin i{width:calc(50% - 9px)}
+.yao-mark{position:absolute;right:-22px;top:50%;transform:translateY(-50%) scale(.4);font-style:normal;
   color:#9d2f2f;font-size:16px;opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none}
 .yao.moving .yao-mark{opacity:1;transform:translateY(-50%) scale(1)}
 /* 动按钮固定宽度，激活只变色不变宽 */
@@ -81,8 +83,7 @@ button.yao-cell{cursor:pointer}
 .moving-btn.on{background:#9d2f2f;color:#fff;border-color:#9d2f2f}
 
 @media (max-width:768px){
-  .board-row{grid-template-columns:54px 116px minmax(88px,1fr) 44px 116px 116px 52px;font-size:15px;column-gap:8px}
-  .board.no-fushen .board-row{grid-template-columns:54px 116px minmax(88px,1fr) 44px 116px 52px}
+  .board-row{grid-template-columns:54px 116px 110px 44px 116px 116px 52px;font-size:15px;column-gap:8px}
   .yao{width:88px}
   .moving-btn{width:52px}
 }
@@ -92,27 +93,27 @@ button.yao-cell{cursor:pointer}
   .board{padding:4px 10px}
   /* 小屏：伏神列隐藏，改纳甲下方小字；列宽按 540px 内宽 ~460px 分配 */
   .board-row,.board.no-fushen .board-row{
-    grid-template-columns:46px 98px minmax(80px,1fr) 40px 98px 48px;
+    grid-template-columns:46px 94px 96px 40px 94px 48px;justify-content:space-between;
     font-size:14px;column-gap:7px;height:56px}
   .fushen-col{display:none}
   .fushen-inline{display:block}
   .god{font-size:14px}
   .yao{width:84px}
-  .yao.yin .gap{flex-basis:14px}
+  .yao.yin i{width:calc(50% - 7px)}
   .moving-btn{width:48px;font-size:14px}
   .board-head strong{font-size:18px}
 }
 @media (max-width:430px){
   /* 390px 内宽约310px：30+64+32+64+40+gaps25=255，爻线列约55px */
   .board-row,.board.no-fushen .board-row{
-    grid-template-columns:30px 64px minmax(48px,1fr) 32px 64px 40px;
-    font-size:12.5px;column-gap:5px;height:54px}
+    grid-template-columns:30px 64px 58px 32px 64px 40px;justify-content:space-between;
+    font-size:12.5px;column-gap:4px;height:54px}
   .god{font-size:12.5px}
   .cell .sub{font-size:11px}
   .najia,.changed{letter-spacing:-.03em}
   .yao{width:48px}
-  .yao i{height:9px}
-  .yao.yin .gap{flex-basis:9px}
+  .yao i{height:9px;top:2.5px}
+  .yao.yin i{width:calc(50% - 4.5px)}
   .yao-mark{right:-15px;font-size:13px}
   .moving-btn{width:40px;font-size:13px}
   .shi-ying .sy{font-size:15px;min-height:20px}
@@ -120,17 +121,15 @@ button.yao-cell{cursor:pointer}
 }
 
 /* 列表里的静态卦盘没有动按钮列 */
-.board.static .board-row{grid-template-columns:58px 124px minmax(104px,1fr) 46px 124px 124px}
-.board.static.no-fushen .board-row{grid-template-columns:58px 124px minmax(104px,1fr) 46px 124px}
+.board.static .board-row{grid-template-columns:58px 124px 132px 46px 124px 124px;justify-content:space-between}
 @media (max-width:768px){
-  .board.static .board-row{grid-template-columns:54px 116px minmax(88px,1fr) 44px 116px 116px}
-  .board.static.no-fushen .board-row{grid-template-columns:54px 116px minmax(88px,1fr) 44px 116px}
+  .board.static .board-row{grid-template-columns:54px 116px 110px 44px 116px 116px}
 }
 @media (max-width:640px){
-  .board.static .board-row,.board.static.no-fushen .board-row{grid-template-columns:46px 98px minmax(80px,1fr) 40px 98px}
+  .board.static .board-row{grid-template-columns:46px 94px 96px 40px 94px;justify-content:space-between}
 }
 @media (max-width:430px){
-  .board.static .board-row,.board.static.no-fushen .board-row{grid-template-columns:30px 64px minmax(48px,1fr) 32px 64px}
+  .board.static .board-row{grid-template-columns:30px 64px 58px 32px 64px;justify-content:space-between}
 }
 
 /* ===== 返回胶囊 + 手机底部导航 ===== */
