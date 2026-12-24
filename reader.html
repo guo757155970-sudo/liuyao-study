@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>书页阅读 · 玄命一梦</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="books.css"></head>
-<body><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">玄</span>玄命一梦</a><a href="materials.html">返回书架</a></header>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>书页阅读 · 玄命一梦</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="books.css"><link rel="stylesheet" href="enhance.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">玄</span>玄命一梦</a><a class="back-home" href="materials.html">← 书架</a></header>
 <main class="reader"><div class="reader-head"><h1 id="bookTitle"></h1><span id="pageStatus" aria-live="polite"></span></div>
 <div class="reader-controls"><button id="prev">上一页</button><label>页码 <input id="pageInput" type="number" min="1"></label><button id="jump">跳转</button><button id="next">下一页</button></div>
 <div class="page-stage"><img id="pageImage" alt="书页"></div>
@@ -47,4 +47,4 @@ stage.addEventListener('touchend', e => {
 }, {passive:true});
 stage.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
 display(1);
-</script></body></html>
+</script><script src="nav.js"></script></body></html>
