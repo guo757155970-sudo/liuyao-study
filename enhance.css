@@ -161,7 +161,7 @@ button.yao-cell{cursor:pointer}
 .board-title{font-weight:700;font-size:15px;padding:6px 2px 8px;border-bottom:1px solid var(--line,#d8d2c4);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:36px;box-sizing:border-box}
 .ben-row{grid-template-columns:48px minmax(64px,1fr) 80px 36px 44px;column-gap:8px;justify-content:stretch;box-sizing:border-box}
-.ben-row .moving-btn{width:100%;min-width:40px}
+.ben-row .moving-btn{width:calc(100% - 14px);min-width:36px;margin-right:14px;box-sizing:border-box}
 .dual-board .board{padding-right:20px}
 .ben-row{padding-right:8px}
 .bian-row{grid-template-columns:minmax(64px,1fr) 80px 36px;column-gap:8px;justify-content:stretch;box-sizing:border-box}
