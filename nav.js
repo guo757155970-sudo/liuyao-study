@@ -1,7 +1,7 @@
 /* 手机底部导航：当前页高亮（黑色），其余灰色。桌面端由 CSS 隐藏。 */
 (function () {
   var tabs = [
-    { href: 'index.html', label: '首页', icon: '☯', pages: ['', 'index.html', 'lesson.html', 'materials.html', 'reader.html'] },
+    { href: 'index.html', label: '首页', icon: '☯', pages: ['', 'index.html', 'lesson.html', 'materials.html', 'reader.html', 'classics.html'] },
     { href: 'practice.html', label: '每日100题', icon: '▤', pages: ['practice.html'] },
     { href: 'cases.html', label: '卦例复盘', icon: '☰', pages: ['cases.html'] },
     { href: 'mistakes.html', label: '错题本', icon: '✎', pages: ['mistakes.html'] },

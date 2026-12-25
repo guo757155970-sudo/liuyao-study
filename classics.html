@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>古籍阅读 · 玄命一梦</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="books.css"><link rel="stylesheet" href="classics.css"><link rel="stylesheet" href="enhance.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">玄</span>玄命一梦</a><a class="back-home" href="materials.html">← 书架</a></header>
+<main class="classic-reader">
+<div class="classic-head"><p class="eyebrow">CLASSICS</p><h1 id="classicTitle">古籍</h1><p id="classicMeta" class="classic-meta"></p></div>
+<div class="classic-toolbar" role="toolbar" aria-label="阅读工具">
+<button id="tocToggle" type="button">目录</button>
+<span class="classic-search"><input id="searchInput" type="search" placeholder="书内搜索" aria-label="书内搜索"><button id="searchBtn" type="button">搜索</button><button id="searchPrev" type="button" disabled>上一处</button><button id="searchNext" type="button" disabled>下一处</button><span id="searchStatus" aria-live="polite"></span></span>
+<span class="classic-font"><button id="fontDown" type="button" aria-label="减小字号">A-</button><button id="fontUp" type="button" aria-label="增大字号">A+</button></span>
+<a id="downloadTxt" href="#" download>下载 txt</a>
+</div>
+<nav id="tocPanel" class="toc-panel" hidden aria-label="目录"></nav>
+<p id="classicStatus" class="classic-status" aria-live="polite">正在加载原文…</p>
+<article id="classicBody" class="classic-body"></article>
+<div id="classicSentinel" class="classic-sentinel"></div>
+<p class="classic-end"><a href="materials.html">← 返回书架</a></p>
+</main><script src="classics.js"></script><script src="nav.js"></script></body></html>
