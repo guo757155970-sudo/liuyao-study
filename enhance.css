@@ -160,17 +160,18 @@ button.yao-cell{cursor:pointer}
 .dual-board .board{min-width:0}
 .board-title{font-weight:700;font-size:15px;padding:6px 2px 8px;border-bottom:1px solid var(--line,#d8d2c4);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:36px;box-sizing:border-box}
-.ben-row{grid-template-columns:64px 112px 104px 42px 50px;justify-content:start}
-.bian-row{grid-template-columns:112px 104px 42px;justify-content:start}
-.board.static .ben-row{grid-template-columns:64px 112px 104px 42px}
+.ben-row{grid-template-columns:56px minmax(78px,1fr) 92px 40px 48px;justify-content:stretch}
+.ben-row .moving-btn{width:100%;min-width:40px}
+.bian-row{grid-template-columns:minmax(78px,1fr) 92px 40px;justify-content:stretch}
+.board.static .ben-row{grid-template-columns:56px minmax(78px,1fr) 92px 40px}
 .dual-board .yao{width:84px}
 .board-row.is-moving{background:#f7e3e0}
 .yao.placeholder{opacity:.18}
 .fushen-inline{display:block}
 @media (max-width:900px){
-  .ben-row{grid-template-columns:56px 100px 88px 38px 46px;column-gap:6px;font-size:14px}
-  .bian-row{grid-template-columns:100px 88px 38px;column-gap:6px;font-size:14px}
-  .board.static .ben-row{grid-template-columns:56px 100px 88px 38px}
+  .ben-row{grid-template-columns:50px minmax(70px,1fr) 80px 36px 44px;column-gap:6px;font-size:14px}
+  .bian-row{grid-template-columns:minmax(70px,1fr) 80px 36px;column-gap:6px;font-size:14px}
+  .board.static .ben-row{grid-template-columns:50px minmax(70px,1fr) 80px 36px}
   .dual-board .yao{width:72px}
 }
 @media (max-width:640px){
