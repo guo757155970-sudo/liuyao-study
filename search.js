@@ -4,11 +4,9 @@ const chapters = [lesson0, lesson1, lesson2, lesson3, lesson4, lesson5, lesson6]
 const index = [];
 chapters.forEach((chapter, ci) => {
   const entries = [];
-  if (ci < 4) {
-    importedBank.filter(q => q.chapter === chapter.chapter)
-      .forEach(q => entries.push({ title: q.title, label: '选择题' }));
-    judgments[ci].questions.forEach(q => entries.push({ title: q.question, label: '判断题' }));
-  }
+  importedBank.filter(q => q.chapter === chapter.chapter)
+    .forEach(q => entries.push({ title: q.title, label: '选择题' }));
+  judgments[ci].questions.forEach(q => entries.push({ title: q.question, label: '判断题' }));
   chapter.questions.forEach(q => entries.push({ title: q.question, label: ci < 4 ? '问答题' : '实战案例' }));
   entries.forEach((e, qi) => index.push({ ...e, chapter: chapter.chapter, ci, qi }));
 });

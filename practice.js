@@ -2,7 +2,7 @@ const byId = id => document.getElementById(id);
 const show = id => ['setup','exam','result','records'].forEach(k => { byId(k).hidden = k !== id; });
 let paper = [], responses = [], index = 0, student = '';
 const letters = 'ABCD';
-byId('bankInfo').textContent = `已导入 ${importedBank.length} 题，涵盖四个基础章节。当前原卷选择题均为单选。`;
+byId('bankInfo').textContent = `已导入 ${importedBank.length} 题，涵盖七个章节。选择题均为单选。`;
 function shuffle(items) {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {

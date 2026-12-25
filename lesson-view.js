@@ -5,17 +5,15 @@ const chapterIndex = Number.isInteger(requested) && requested >= 0 && requested 
 const chapter = chapters[chapterIndex];
 const el = id => document.getElementById(id);
 const entries = [];
-if (chapterIndex < 4) {
-  importedBank.filter(q => q.chapter === chapter.chapter).forEach(q => entries.push({
-    question:q.title, options:q.options, answerIdx:q.answer,
-    answer:q.answer.map(i => 'ABCD'[i]).join('、') + '. ' + q.answer.map(i => q.options[i]).join('、'),
-    label:'选择题'
-  }));
-  judgments[chapterIndex].questions.forEach(q => entries.push({
-    ...q, label:'判断题', options:['正确','错误'],
-    answerIdx:[/^[√对]/.test(String(q.answer).trim()) ? 0 : 1] // √/对=正确，×/x=错误
-  }));
-}
+importedBank.filter(q => q.chapter === chapter.chapter).forEach(q => entries.push({
+  question:q.title, options:q.options, answerIdx:q.answer,
+  answer:q.answer.map(i => 'ABCD'[i]).join('、') + '. ' + q.answer.map(i => q.options[i]).join('、'),
+  label:'选择题'
+}));
+judgments[chapterIndex].questions.forEach(q => entries.push({
+  ...q, label:'判断题', options:['正确','错误'],
+  answerIdx:[/^[√对]/.test(String(q.answer).trim()) ? 0 : 1] // √/对=正确，×/x=错误
+}));
 chapter.questions.forEach(q => entries.push({...q, label:chapterIndex < 4 ? '问答题' : '实战案例'}));
 el('chapterTitle').textContent = chapter.chapter + ' · ' + entries.length + '题';
 // 起始题号：URL 的 q 优先，其次上次进度
@@ -36,7 +34,7 @@ function renderLesson() {
   el('number').value = index;
   el('prompt').textContent = (index+1) + '. ' + q.question;
   el('caseImage').replaceChildren();
-  if (chapterIndex >= 4) el('caseImage').append(caseFigure(chapterIndex-4, q.id-1));
+  if (chapterIndex >= 4 && q.label === '实战案例') el('caseImage').append(caseFigure(chapterIndex-4, q.id-1));
   el('reference').className = 'answer-box'; el('reference').textContent = '';
   const response = el('response'); response.replaceChildren();
   el('reveal').disabled = true;
